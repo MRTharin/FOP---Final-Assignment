@@ -1,0 +1,568 @@
+'''
+canopy.py - module of files for canopy simulations
+
+Student Name: Rovindu Tharin 
+Student ID  : 22188221
+
+Version History:
+    - 9/11/24 - original version released (temp_basecode.zip)
+    - 11/9/24 - extended version released for tasks 3 & 4
+    - 14/9/24 - added a house class required for the task3 and 4
+    - 23/9/24 - added the class of pond
+    - 24/9/24 - After a super class is added and all the formats regard to road is initiated
+    - 29/9/24 - adjusted the code for 3d array rgb format
+    - 29/9/24 - created all for park land blocks
+    - 30/9/24 - created all for HouseYard and Forest Blocks
+    - 1/10/24 - Changed variables to PascalCase and tried thermal attributes
+    - 2/10/24 - Did the thermal simulation for 24 hours
+    - 4/10/24 - Fixed the changing tree pos, color and size
+    - 5/10/24 - Tested Dark RGB method - didnt worked properly
+    - 6/10/24 - Successfully added day night rgb transistions
+    - 7/10/24 - Successfully added average temp of one plot
+    - 8/10/24 - Successfully added the thermal plot and calculation
+    - 8/10/24 - Added user input and exception handling
+    - 9/10/24 - Successfully added the thermal analysis report
+'''
+import random
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib.colors as mcolors
+
+class Item():                   
+    def __init__(self, Pos, EnvTemp):
+        self.Pos = Pos
+        self.EnvTemp = EnvTemp
+        
+    def GetRGBImage(self):
+        pass
+    
+    def GetTopLeft(self):
+        pass
+        
+    def RGBCol(self):
+        pass
+    
+    def GetThermalImage(self):
+        pass
+
+
+class House(Item):
+    
+    def __init__(self, Pos, Height, Width, EnvTemp):
+        super().__init__(Pos, EnvTemp)
+        self.Height = Height    
+        self.Width = Width  
+        self.EnvTemp = EnvTemp
+        self.ThermalPropVal = 18
+        self.ThermalValue = 0
+        self.ColourName = "saddlebrown"
+        self.RGBCol = np.asarray(mcolors.to_rgb(self.ColourName))
+    
+    def GetRGBImage(self):
+        h = self.Height
+        w = self.Width
+        #print(s)
+        Img = np.ones((h,w,3)) * self.RGBCol #row_y/col_x
+        return Img
+    
+    def SetColourName(self, NewColourName):
+        self.ColourName = NewColourName
+        self.RGBCol = np.asarray(mcolors.to_rgb(self.ColourName))
+        return self
+        
+    def GetThermalImage(self):
+        self.ThermalValue = self.EnvTemp + self.ThermalPropVal
+        h = self.Height
+        w = self.Width
+        self.Img = np.ones((h,w)) * self.ThermalValue
+        return self.Img
+        
+    def GetThermalValue(self):
+        self.ThermalValue = self.EnvTemp + self.ThermalPropVal
+        return self.ThermalValue
+
+    def GetTopLeft(self):
+        XLeft = self.Pos[0] - self.Width//2
+        YTop = self.Pos[1] - self.Height//2
+        return (XLeft,YTop)
+        
+class MainRoad(House):
+    def __init__(self, Pos, Height, Width, EnvTemp):
+        super().__init__(Pos, Height, Width, EnvTemp)
+        self.ThermalPropVal = 30
+        self.ColourName = "gray"
+        self.RGBCol = np.asarray(mcolors.to_rgb(self.ColourName))
+    
+class Pond(House):
+    def __init__(self, Pos, Height, Width, EnvTemp):
+        super().__init__(Pos, Height, Width, EnvTemp)
+        self.ThermalPropVal = 4
+        self.ColourName = "lightskyblue"
+        self.RGBCol = np.asarray(mcolors.to_rgb(self.ColourName))
+
+class Hut(House):
+    def __init__(self, Pos, Height, Width, EnvTemp, RGBColor):
+        super().__init__(Pos, Height, Width, EnvTemp)
+        self.ThermalPropVal = 15
+        self.RGBColor = RGBColor
+        self.RGBCol = self.RGBColor
+
+    
+class InternalRoad(House):
+    def __init__(self, Pos, Height, Width, EnvTemp):
+        super().__init__(Pos, Height, Width, EnvTemp)
+        self.ThermalPropVal = 25
+        self.ColourName = "khaki"
+        self.RGBCol = np.asarray(mcolors.to_rgb(self.ColourName))
+
+        
+class Pool(House):
+    def __init__(self, Pos, Height, Width, EnvTemp):
+        super().__init__(Pos, Height, Width, EnvTemp)
+        self.ThermalPropVal = 4
+        self.ColourName = "skyblue"
+        self.RGBCol = np.asarray(mcolors.to_rgb(self.ColourName))
+
+
+class GardenGround(House):
+    def __init__(self, Pos, Height, Width, EnvTemp):
+        super().__init__(Pos, Height, Width, EnvTemp)
+        self.ThermalPropVal = 10
+        self.ColourName = "wheat"
+        self.RGBCol = np.asarray(mcolors.to_rgb(self.ColourName))
+
+        
+class Grass(House):
+    def __init__(self, Pos, Height, Width, EnvTemp):
+        super().__init__(Pos, Height, Width, EnvTemp)
+        self.ThermalPropVal = 2
+        self.ColourName = "mediumseagreen"
+        self.RGBCol = np.asarray(mcolors.to_rgb(self.ColourName))
+    
+
+class Tree(Item):
+        
+    def __init__(self, Pos, EnvTemp, Size, RGBCol):
+        super().__init__(Pos, EnvTemp)
+        self.Size = Size
+        self.RGBCol = RGBCol
+        self.ThermalPropVal = 10 
+        self.ThermalValue = 0
+
+    def GetRGBImage(self):
+        s = self.Size
+        Img = np.ones((s,s,3)) * self.RGBCol
+        return Img
+        
+    def GetThermalImage(self):
+        self.ThermalValue = self.EnvTemp + self.ThermalPropVal
+        s = self.Size
+        self.Img = np.ones((s,s)) * self.ThermalValue
+        return self.Img
+        
+    def GetThermalValue(self):
+        self.ThermalValue = self.EnvTemp + self.ThermalPropVal
+        return self.ThermalValue
+
+    def GetTopLeft(self):
+        XLeft = self.Pos[0] - self.Size//2
+        YTop = self.Pos[1] - self.Size//2
+        return (XLeft,YTop)      
+        
+class Garden(Tree):
+        
+    def __init__(self, Pos, EnvTemp, Size, RGBCol):
+        super().__init__(Pos, EnvTemp, Size, RGBCol)
+        self.Size = 6
+        self.ThermalPropVal = 10
+        
+    def RGBCol(self):
+        C1 = np.asarray(mcolors.to_rgb("forestgreen"))
+        self.Colour = C1
+        return self.Colour
+
+class Block():
+
+    def __init__(self,TopLeft):       # Size of Block square
+        self.TopLeft = TopLeft  # (x,y) coord of TopLeft of Block
+        self.ItemsRGB = []         # empty list to hold RGB Items
+        self.ItemsThermal = []
+
+    def GetTopLeft(self):
+        return self.TopLeft
+
+    def AddItemRGB(self, Item):
+        self.ItemsRGB.append(Item)
+        
+    def AddItemThermal(self, Item):
+        self.ItemsThermal.append(Item)
+
+    def GenerateImageRGB(self):
+        Grid = np.ones((80,100,3))  # temporary Grid for Block Img of 80 x 100
+
+        for Item in self.ItemsRGB:
+            TopLeft = Item.GetTopLeft() # TopLeft coord of Item within Block
+            Img = Item.GetRGBImage()       
+            CxStart = TopLeft[0]          # x is columns
+            RyStart = TopLeft[1]          # y is rows
+            CxStop = CxStart + Img.shape[1]
+            RyStop = RyStart + Img.shape[0]
+            Grid[RyStart:RyStop,CxStart:CxStop,:] = Img[:,:,:] # overlay Item on Grid
+        return Grid
+        
+    def GenerateImageThermal(self):
+    
+        Grid = np.ones((80,100))  # temporary Grid for Block Img of 80 x 100
+
+        for Item in self.ItemsRGB:
+            TopLeft = Item.GetTopLeft() # TopLeft coord of Item within Block
+            Img = Item.GetThermalImage()       
+            CxStart = TopLeft[0]          # x is columns
+            RyStart = TopLeft[1]          # y is rows
+            CxStop = CxStart + Img.shape[1]
+            RyStop = RyStart + Img.shape[0]
+            Grid[RyStart:RyStop,CxStart:CxStop] = Img[:,:] # overlay Item on Grid
+        return Grid
+        
+class ParkLand():
+    
+    def __init__(self, BlockNo, BlockList, EnvTemperature, TreePosX, TreePosY, NoOfTrees, TreeSize, TreeRGB, HutColor, Time):
+        self.BlockNo = BlockNo
+        self.BlockList = BlockList
+        self.Blocks = self.BlockList
+        self.EnvTemp = EnvTemperature
+        self.TreePosX = TreePosX
+        self.TreePosY = TreePosY
+        self.NoOfTrees = NoOfTrees
+        self.TreeSize = TreeSize
+        self.TreeRGB = TreeRGB
+        self.HutColor = HutColor
+        self.Time = Time
+        
+        #Attributes of Object Creation data
+        self.Grass1 = Grass((50,40), 80, 100, self.EnvTemp)
+        self.MainroadTop = MainRoad((50,3), 6, 90, self.EnvTemp)
+        self.MainroadBottom = MainRoad((50,77), 6, 90, self.EnvTemp)
+        self.MainroadLeft = MainRoad((3,40), 80, 6, self.EnvTemp)
+        self.MainroadRight = MainRoad((97,40), 80, 6, self.EnvTemp)
+        self.Pond1 = Pond((84,16), 20, 20, self.EnvTemp)
+        self.Hut1 = Hut((50,20), 25, 30, self.EnvTemp,self.HutColor[0])
+        self.Hut2 = Hut((78,55), 32, 25, self.EnvTemp, self.HutColor[1])
+        self.InternalRoad1 = InternalRoad((45,53), 41, 9, self.EnvTemp)
+        self.InternalRoad2 = InternalRoad((56,53), 9, 20, self.EnvTemp)
+        self.InternalRoad3 = InternalRoad((80,32), 13, 9, self.EnvTemp)
+        self.InternalRoad4 = InternalRoad((69,15), 9, 9, self.EnvTemp)
+        self.TreeItemsList = []
+        for x in range(self.NoOfTrees):  #Inner loop to create 7 trees in each block
+            z = Tree((self.TreePosX[x], self.TreePosY[x]), self.EnvTemp, self.TreeSize[x], self.TreeRGB[x])
+            self.TreeItemsList.append(z)
+        
+    def RGBBlock(self):
+        
+        if self.Time <= 5 or self.Time >= 19: #Colour change transistion at 5 am and 7 pm
+            self.Grass1.SetColourName("green")
+            self.MainroadTop.SetColourName("black")
+            self.MainroadBottom.SetColourName("black")
+            self.MainroadLeft.SetColourName("black")
+            self.MainroadRight.SetColourName("black")
+            self.Pond1.SetColourName("deepskyblue")
+            self.Hut1.SetColourName("hotpink")
+            self.Hut2.SetColourName("mediumorchid")
+            self.InternalRoad1.SetColourName("gold")
+            self.InternalRoad2.SetColourName("gold")
+            self.InternalRoad3.SetColourName("gold")
+            self.InternalRoad4.SetColourName("gold")
+        elif self.Time == 6 or self.Time == 18: #Colour change transistion at 6 am and 6 pm
+            self.Grass1.SetColourName("forestgreen")
+            self.MainroadTop.SetColourName("dimgray")
+            self.MainroadBottom.SetColourName("dimgray")
+            self.MainroadLeft.SetColourName("dimgray")
+            self.MainroadRight.SetColourName("dimgray")
+            self.Pond1.SetColourName("darkturquoise")
+            self.Hut1.SetColourName("palevioletred")
+            self.Hut2.SetColourName("violet")
+            self.InternalRoad1.SetColourName("darkkhaki")
+            self.InternalRoad2.SetColourName("darkkhaki")
+            self.InternalRoad3.SetColourName("darkkhaki")
+            self.InternalRoad4.SetColourName("darkkhaki")
+        
+        self.Blocks[self.BlockNo].AddItemRGB(self.Grass1)
+        
+        self.Blocks[self.BlockNo].AddItemRGB(self.MainroadTop)  #top main road
+        self.Blocks[self.BlockNo].AddItemRGB(self.MainroadBottom)  #bottom main road
+        self.Blocks[self.BlockNo].AddItemRGB(self.MainroadLeft)  #left main road
+        self.Blocks[self.BlockNo].AddItemRGB(self.MainroadRight) # right main road
+        #Pond
+        self.Blocks[self.BlockNo].AddItemRGB(self.Pond1)
+        #Hut
+        self.Blocks[self.BlockNo].AddItemRGB(self.Hut1)
+        self.Blocks[self.BlockNo].AddItemRGB(self.Hut2)
+        #Internal Roads
+        self.Blocks[self.BlockNo].AddItemRGB(self.InternalRoad1)
+        self.Blocks[self.BlockNo].AddItemRGB(self.InternalRoad2)
+        self.Blocks[self.BlockNo].AddItemRGB(self.InternalRoad3)
+        self.Blocks[self.BlockNo].AddItemRGB(self.InternalRoad4)
+        
+        for x in range(self.NoOfTrees):  #Inner loop to create 7 trees in each block
+            self.Blocks[self.BlockNo].AddItemRGB(self.TreeItemsList[x]) #Random locations
+        
+        #print(self.TreeItemsList)
+            
+            
+    def ThermalBlock(self):
+        self.Blocks[self.BlockNo].AddItemThermal(self.Grass1)
+        #Main road frame
+        self.Blocks[self.BlockNo].AddItemThermal(self.MainroadTop)  #top main road
+        self.Blocks[self.BlockNo].AddItemThermal(self.MainroadBottom)  #bottom main road
+        self.Blocks[self.BlockNo].AddItemThermal(self.MainroadLeft)  #left main road
+        self.Blocks[self.BlockNo].AddItemThermal(self.MainroadRight) # right main road
+        #Pond
+        self.Blocks[self.BlockNo].AddItemThermal(self.Pond1)
+        #Hut
+        self.Blocks[self.BlockNo].AddItemThermal(self.Hut1)
+        self.Blocks[self.BlockNo].AddItemThermal(self.Hut2)
+        #Internal Roads
+        self.Blocks[self.BlockNo].AddItemThermal(self.InternalRoad1)
+        self.Blocks[self.BlockNo].AddItemThermal(self.InternalRoad2)
+        self.Blocks[self.BlockNo].AddItemThermal(self.InternalRoad3)
+        self.Blocks[self.BlockNo].AddItemThermal(self.InternalRoad4)
+        
+        for x in range(self.NoOfTrees):  #Inner loop to create 7 trees in each block
+            self.Blocks[self.BlockNo].AddItemThermal(self.TreeItemsList[x]) #Random locations
+            
+            
+    def GetAverageThermal(self):
+        T1 = self.Grass1.GetThermalValue()
+        T2 = self.MainroadTop.GetThermalValue()
+        T3 = self.MainroadBottom.GetThermalValue()
+        T4 = self.MainroadLeft.GetThermalValue()
+        T5 = self.MainroadRight.GetThermalValue()
+        T6 = self.Pond1.GetThermalValue()
+        T7 = self.Hut1.GetThermalValue()
+        T8 = self.Hut2.GetThermalValue()
+        T9 = self.InternalRoad1.GetThermalValue()
+        T10 = self.InternalRoad2.GetThermalValue()
+        T11 = self.InternalRoad3.GetThermalValue()
+        T12 = self.InternalRoad4.GetThermalValue()
+        
+        #print(f"Temp of 1 tree is {self.TreeItemsList[0].GetThermalValue()}")
+        ThermalVal = [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12]
+        
+        for x in range(self.NoOfTrees):
+            T = self.TreeItemsList[x].GetThermalValue()
+            ThermalVal.append(T)
+        
+
+        
+        AvgTempVal = sum(ThermalVal)/len(ThermalVal)
+        return AvgTempVal
+
+class HouseYard():
+    
+    def __init__(self, BlockNo, BlockList, EnvTemperature, TreePosX, TreePosY, NoOfTrees, TreeSize, TreeRGB, Time):
+        self.BlockNo = BlockNo
+        self.BlockList = BlockList
+        self.Blocks = self.BlockList
+        self.EnvTemp = EnvTemperature
+        self.TreePosX = TreePosX
+        self.TreePosY = TreePosY
+        self.NoOfTrees = NoOfTrees
+        self.TreeSize = TreeSize
+        self.TreeRGB = TreeRGB
+        self.Time = Time
+        
+        #Attributes of Object creation
+        self.Grass1 = Grass((50,40), 80, 100, self.EnvTemp)
+        self.MainroadTop = MainRoad((50,3), 6, 90, self.EnvTemp)
+        self.MainroadBottom = MainRoad((50,77), 6, 90, self.EnvTemp)
+        self.MainroadLeft = MainRoad((3,40), 80, 6, self.EnvTemp)
+        self.MainroadRight = MainRoad((97,40), 80, 6, self.EnvTemp)
+        self.House1 = House((32,33), 30, 45, self.EnvTemp)
+        self.InternalRoad1 = InternalRoad((25,12), 12, 9, self.EnvTemp)
+        self.Pool1 = Pool((75,30), 38, 28, self.EnvTemp)
+        self.GardenGround1 = GardenGround((33,61), 20, 45, self.EnvTemp)
+        self.TreeItemsList = []
+        for x in range(self.NoOfTrees):  #Inner loop to create 7 trees in each block
+            z = Tree((self.TreePosX[x], self.TreePosY[x]), self.EnvTemp, self.TreeSize[x], self.TreeRGB[x])
+            self.TreeItemsList.append(z)
+        #Gardenitemlist    
+        self.GardenItemsList = []     
+        for y in range(2):
+            for x in range(5):
+                z = Garden((17 + (x*8), 57 + (y*8)), self.EnvTemp, 6,np.asarray(mcolors.to_rgb("forestgreen")))
+                self.GardenItemsList.append(z)
+        
+                
+    def RGBBlock(self):
+
+        if self.Time <= 5 or self.Time >= 19: #Colour change transistion at 5 am and 7 pm
+            self.Grass1.SetColourName("green")
+            self.MainroadTop.SetColourName("black")
+            self.MainroadBottom.SetColourName("black")
+            self.MainroadLeft.SetColourName("black")
+            self.MainroadRight.SetColourName("black")
+            self.House1.SetColourName("maroon")
+            self.InternalRoad1.SetColourName("gold")
+            self.Pool1.SetColourName("dodgerblue")
+            self.GardenGround1.SetColourName("burlywood")
+    
+        elif self.Time == 6 or self.Time == 18: #Colour change transistion at 6 am and 6 pm
+            self.Grass1.SetColourName("forestgreen")
+            self.MainroadTop.SetColourName("dimgray")
+            self.MainroadBottom.SetColourName("dimgray")
+            self.MainroadLeft.SetColourName("dimgray")
+            self.MainroadRight.SetColourName("dimgray")
+            self.House1.SetColourName("darkred")
+            self.InternalRoad1.SetColourName("darkkhaki")
+            self.Pool1.SetColourName("lightskyblue")
+            self.GardenGround1.SetColourName("navajowhite")
+         
+        self.Blocks[self.BlockNo].AddItemRGB(self.Grass1)
+        #Main road frame
+        self.Blocks[self.BlockNo].AddItemRGB(self.MainroadTop)  #top main road
+        self.Blocks[self.BlockNo].AddItemRGB(self.MainroadBottom)  #bottom main road
+        self.Blocks[self.BlockNo].AddItemRGB(self.MainroadLeft)  #left main road
+        self.Blocks[self.BlockNo].AddItemRGB(self.MainroadRight) # right main road
+        #House
+        self.Blocks[self.BlockNo].AddItemRGB(self.House1)
+        #Internal Road
+        self.Blocks[self.BlockNo].AddItemRGB(self.InternalRoad1)
+        #Pool
+        self.Blocks[self.BlockNo].AddItemRGB(self.Pool1)
+        #Garden
+        self.Blocks[self.BlockNo].AddItemRGB(self.GardenGround1)
+        #Creation of the garden trees
+        for x in range(10): 
+            self.Blocks[self.BlockNo].AddItemRGB(self.GardenItemsList[x])
+        
+        #Tree Creation
+        for x in range(self.NoOfTrees): 
+            self.Blocks[self.BlockNo].AddItemRGB(self.TreeItemsList[x])
+            
+    def ThermalBlock(self):
+        self.Blocks[self.BlockNo].AddItemThermal(self.Grass1)
+        #Main road frame
+        self.Blocks[self.BlockNo].AddItemThermal(self.MainroadTop)  #top main road
+        self.Blocks[self.BlockNo].AddItemThermal(self.MainroadBottom)  #bottom main road
+        self.Blocks[self.BlockNo].AddItemThermal(self.MainroadLeft)  #left main road
+        self.Blocks[self.BlockNo].AddItemThermal(self.MainroadRight) # right main road
+        
+        #House
+        self.Blocks[self.BlockNo].AddItemThermal(self.House1)
+        #Internal Road
+        self.Blocks[self.BlockNo].AddItemThermal(self.InternalRoad1)
+        #Pool
+        self.Blocks[self.BlockNo].AddItemThermal(self.Pool1)
+        #Garden
+        self.Blocks[self.BlockNo].AddItemThermal(self.GardenGround1)
+        #Creation of the garden trees
+        for x in range(10): 
+            self.Blocks[self.BlockNo].AddItemThermal(self.GardenItemsList[x])
+        
+        #Tree Creation
+        for x in range(self.NoOfTrees): 
+            self.Blocks[self.BlockNo].AddItemThermal(self.TreeItemsList[x])
+            
+    def GetAverageThermal(self):
+        T1 = self.Grass1.GetThermalValue()
+        T2 = self.MainroadTop.GetThermalValue()
+        T3 = self.MainroadBottom.GetThermalValue()
+        T4 = self.MainroadLeft.GetThermalValue()
+        T5 = self.MainroadRight.GetThermalValue()
+        T6 = self.House1.GetThermalValue()
+        T7 = self.InternalRoad1.GetThermalValue()
+        T8 = self.Pool1.GetThermalValue()
+        T9 = self.GardenGround1.GetThermalValue()
+
+        ThermalVal = [T1, T2, T3, T4, T5, T6, T7, T8, T9]
+        
+        for x in range(self.NoOfTrees):
+            T = self.TreeItemsList[x].GetThermalValue()
+            ThermalVal.append(T)
+        
+        for x in range(10):
+            T = self.GardenItemsList[x].GetThermalValue()
+            ThermalVal.append(T)
+        
+        AvgTempVal = sum(ThermalVal)/len(ThermalVal)
+        return AvgTempVal
+            
+class Forest():
+    
+    def __init__(self, BlockNo, BlockList, EnvTemperature, TreePosX, TreePosY, NoOfTrees, TreeSize, TreeRGB, Time):
+        self.BlockNo = BlockNo
+        self.BlockList = BlockList
+        self.Blocks = self.BlockList
+        self.EnvTemp = EnvTemperature
+        self.TreePosX = TreePosX
+        self.TreePosY = TreePosY
+        self.NoOfTrees = NoOfTrees
+        self.TreeSize = TreeSize
+        self.TreeRGB = TreeRGB
+        self.Time = Time
+        
+        #Attributes of Object creation
+        self.Grass1 = Grass((50,40), 80, 100, self.EnvTemp)
+        self.MainroadTop = MainRoad((50,3), 6, 90, self.EnvTemp)
+        self.MainroadBottom = MainRoad((50,77), 6, 90, self.EnvTemp)
+        self.MainroadLeft = MainRoad((3,40), 80, 6, self.EnvTemp)
+        self.MainroadRight = MainRoad((97,40), 80, 6, self.EnvTemp)
+        self.TreeItemsList = []
+        for x in range(self.NoOfTrees):  #Inner loop to create 7 trees in each block
+            z = Tree((self.TreePosX[x], self.TreePosY[x]), self.EnvTemp, self.TreeSize[x], self.TreeRGB[x])
+            self.TreeItemsList.append(z)
+        
+    def RGBBlock(self):
+
+        if self.Time <= 5 or self.Time >= 19: #Colour change transistion at 5 am and 7 pm
+            self.Grass1.SetColourName("green")
+            self.MainroadTop.SetColourName("black")
+            self.MainroadBottom.SetColourName("black")
+            self.MainroadLeft.SetColourName("black")
+            self.MainroadRight.SetColourName("black")
+    
+        elif self.Time == 6 or self.Time == 18: #Colour change transistion at 6 am and 6 pm
+            self.Grass1.SetColourName("forestgreen")
+            self.MainroadTop.SetColourName("dimgray")
+            self.MainroadBottom.SetColourName("dimgray")
+            self.MainroadLeft.SetColourName("dimgray")
+            self.MainroadRight.SetColourName("dimgray")
+        
+        self.Blocks[self.BlockNo].AddItemRGB(self.Grass1)
+        #Main road frame
+        self.Blocks[self.BlockNo].AddItemRGB(self.MainroadTop)  #top main road
+        self.Blocks[self.BlockNo].AddItemRGB(self.MainroadBottom)  #bottom main road
+        self.Blocks[self.BlockNo].AddItemRGB(self.MainroadLeft)  #left main road
+        self.Blocks[self.BlockNo].AddItemRGB(self.MainroadRight) # right main road
+                
+        #Adding trees  
+        for x in range(self.NoOfTrees):  #Inner loop to create 7 trees in each block
+            self.Blocks[self.BlockNo].AddItemRGB(self.TreeItemsList[x]) #Random locations
+            
+    def ThermalBlock(self):
+        self.Blocks[self.BlockNo].AddItemThermal(self.Grass1)
+        
+        #Main road frame
+        self.Blocks[self.BlockNo].AddItemThermal(self.MainroadTop)  #top main road
+        self.Blocks[self.BlockNo].AddItemThermal(self.MainroadBottom)  #bottom main road
+        self.Blocks[self.BlockNo].AddItemThermal(self.MainroadLeft)  #left main road
+        self.Blocks[self.BlockNo].AddItemThermal(self.MainroadRight) # right main road
+                
+        for x in range(self.NoOfTrees):  #Inner loop to create 7 trees in each block
+            self.Blocks[self.BlockNo].AddItemThermal(self.TreeItemsList[x]) #Random locations
+            
+    def GetAverageThermal(self):
+        T1 = self.Grass1.GetThermalValue()
+        T2 = self.MainroadTop.GetThermalValue()
+        T3 = self.MainroadBottom.GetThermalValue()
+        T4 = self.MainroadLeft.GetThermalValue()
+        T5 = self.MainroadRight.GetThermalValue()
+
+        ThermalVal = [T1, T2, T3, T4, T5]
+        
+        for x in range(self.NoOfTrees):
+            T = self.TreeItemsList[x].GetThermalValue()
+            ThermalVal.append(T)
+     
+        AvgTempVal = sum(ThermalVal)/len(ThermalVal)
+        return AvgTempVal

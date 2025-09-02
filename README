@@ -1,0 +1,84 @@
+## Synopsis
+Final Assignment 'Canopy Simulation' of Fundamentals of Programming COMP1005/5005
+
+This Canopy Simulation aims to simulate a top view of a map where its thermal properties are visualized and analysed in a time stamp of 24 hours/1 day.This project creates three simulation scenarios as sunny, rainy and snow days. In each scenario, the full map has different types of attributes. This project is the official final assignment of COMP1005 and is programmed using the famous ‘Python’
+language. Furthermore, the main supportive library used in this project, ‘Matplotlib’, is a popular Python library for advanced data visualization and analysis.
+
+## Contents
+
+#Main demonstration files needed tp run the simulation
+->cano.py - File which contains the classes
+->maindemoSunny.py - File which contains the first scenario of a sunny day
+->maindemoRainy.py - File which contains the second scenario of a rainy day
+->maindemoSnow.py - File which contains the third scenario of a snow day.
+
+CSV files that demonstrate the type of garden tree
+->CSVFiles/DriedPlants.csv
+->CSVFiles/StrongPlants.csv
+->CSVFiles/FreshPlants.csv
+
+-> Report_22188221.pdf - The project report for this assignment
+-> README - Readme file for this assignment
+
+#Test files directories (Referred for the Traceability Matrix)
+/Testfiles
+->/Combining plots of different shapes/canopy.py, testdiffshape.py
+->/Scenarios Seperate/SunnyScenario/canopy.py, maindemoSunny.py
+->/Scenarios Seperate/SnowScenario/canopy.py, maindemoSnow.py
+->/Scenarios Seperate/RainyScenario/canopy.py, maindemoRainy.py
+->/Testing Average Temperature/canopy.py, testavg.py
+->/Testing csv file item/canopy.py, roadblock.csv,testcsv.py,testcsv2.py
+->/Testing DarkRGB/canopy.py, testdark.py, testdark2.py
+->/Testing EnvTemp change/canopy.py, canopy2.py, ColCreate.py,testdict.py, testenv.py, testenv2.py
+->/Testing garden csv/canopy.py, test3dcsv.py, testgarcsv.py
+->/Testing RGB (3D)/canopy.py, testrgb.py, testrgbVal.py
+->/Testing RGB colour map/canopy.py, testrgbcmap.py, testrgbcmap2.py
+->/Testing rounder trees/canopy.py, testcircle.py, testround.py
+->/Testing Seperate Block class/canopy.py,testblocks.py
+->/Testing SimpleDark/canopy.py, testsimpledark.py
+->/Testing super classes/canopy.py, testsuper.py
+->/Testing super classes/csvFiles/roadblock.csv, roadblock2.csv
+
+## Dependencies and Packages needed
+❖ Python3 
+❖ Matplotlib - A popular data visualization library in python
+❖ Random - Builtin module of python that used to make random instances
+❖ NumPy - Pyhton library used for working with arrays.
+❖ Scipy - A scientific computation library that uses NumPy underneath
+❖ SciKit - Python module for machine learning built on top of SciPy
+
+#***How to Run the Simulation***
+
+  #Sunny Day Scenario
+	1.Navigate to the main directory
+	
+	2.Right-click and select ‘Open in Terminal’ to open the Ubuntu Terminal.
+	
+	3.Type ‘python3 maindemoSunny.py <number of rows> <number of columns>’ and hit enter. In this example, 3 and 7 are entered as grid rows and columns, respectively. The recommended grid layout is 3 rows and 7 columns because of the enhanced visual appearance. However, the user can enter any number within the range of 1 to 20 for rows and 3 to 20 for columns. An error message will pop up and ask for input again if the command line arguments for the number of rows and columns are not entered correctly.
+	
+	4.A welcome message will be printed in the terminal, and user inputs of different parameters will be asked from the user. More specifically, the number of each block type to be added to the map, the number of trees in each block type, and the type of plants in the garden will be asked from the user. Furthermore, error messages will be printed if invalid input is given. For example, the number of total blocks should be equal to map size, the number of trees should be within the given range, and correct
+letters or digits should be entered as user inputs. Each of those errors will be handled and will ask for inputs again. 
+
+	5.Afterwards, the simulation will start running, and when the main simulation is ended, the report window will also pop up. In the report window, the user gets the ability to save the report as a PNG by clicking on the ‘Save Report’ button and can exit the program by clicking on the ‘Exit’ button.
+	
+  #Rainy Day Scenario	
+	1.Open the terminal like before, type in ‘python3 maindemoRainy.py <number of rows> <number of columns>’ and hit enter.
+	
+	2.A welcome message will be shown as previously and the user inputs will be asked for the previously mentioned parameters. In addition to the previously mentioned parameters, this scenario will also ask the user to select the nature of the rain needed
+in the simulation. This will control the intensity of the number of rain drops in the simulation.
+
+	3.Other instructions are the same as in the sunny day scenario.
+
+  #Snow Day Scenario
+	1.Open the terminal like before, type in ‘python3 maindemoSnow.py <number of rows> <number of columns>’ and hit enter.
+
+	2.A welcome message will be shown as previously and the user inputs will be asked for the previously mentioned parameters. In addition to the previously mentioned parameters, this scenario will also ask the user to select the nature of the snow needed
+in the simulation. This will control the intensity of the number of snow drops in the simulation.
+
+	3.Other instructions are the same as in the previous scenarios.
+
+## Version information
+14/10/2024 - Final README version
+
+
+
